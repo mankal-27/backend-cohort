@@ -1,0 +1,17 @@
+{
+  "name": "backend-cohort",
+  "version": "1.0.0",
+  "private": true,
+  "description": "12-week Node.js backend cohort assignments",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "next": "node scripts/cohort.js next",
+    "push": "node scripts/cohort.js push",
+    "done": "node scripts/cohort.js done",
+    "today": "node scripts/cohort.js today"
+  }
+}
