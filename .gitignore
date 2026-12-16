@@ -7,3 +7,5 @@ dist/
 **/data/
 **/*.big.csv
 .DS_Store
+CLAUDE.mdCLAUDE.md
+.claude/
