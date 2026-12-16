@@ -8,10 +8,13 @@
 // SetImmediate
 // SetTimeOut
 //
-// RIGHT? yes / no
-// yes
+// RIGHT? yes 
 // WHY (required for every miss):
-// First it let's run set immediate after polling and then set timeout is ran
+
+// The callback readfile function runs in polling phase
+// setimmediate waits for check which comes just after poll phase and runs immediately
+// setTimeout will wait till the timer runs out 
+// timers → pending → idle/prepare → poll → check → close → (next iteration) timers
 // --- snippet ---
 
 const fs = require('node:fs')
