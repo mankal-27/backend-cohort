@@ -71,8 +71,30 @@ Reading it: before, the main thread was blocked, so `/fast` got no answer. After
 resolution. `/slow` is not faster, because one worker runs jobs one at a time, so each request waits in the queue. A worker
 pool would raise `/slow` throughput (see stretch goals).
 
+### Thread pool: 8 `crypto.pbkdf2` calls at once
+
+`lab/threadpool.js`: 8 async `pbkdf2` calls (5,000,000 iterations, sha512), started together, on Node v26.10.0, 10-core
+machine. Each time is measured from one shared start. Two runs per pool size; the per-call table is run 1.
+
+| Pool size | Call 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `UV_THREADPOOL_SIZE=4` (ms) | 1001 | 1012 | 958 | 960 | 1923 | 1931 | 1994 | 2004 |
+| `UV_THREADPOOL_SIZE=8` (ms) | 1570 | 1482 | 1478 | 1316 | 1383 | 1389 | 1539 | 1449 |
+
+| Pool size | First batch (calls finishing first) | Second batch | Batches seen |
+| --- | --- | --- | --- |
+| 4, run 1 / run 2 | 958-1012 ms / 985-1008 ms | 1923-2004 ms / 2020-2087 ms | 2 |
+| 8, run 1 / run 2 | 1316-1570 ms / 1302-1567 ms | none | 1 |
+
+Reading it: with a pool of 4, calls 5-8 wait in the thread pool queue until a thread is free, so they finish at about 2x the
+time of calls 1-4. With a pool of 8, all 8 run at once and finish in one batch. That batch took about 1.3-1.6 s, not 1 s,
+because 8 threads running together are slower each than 4 (shared caches and memory bandwidth, mixed performance and
+efficiency cores). At the first attempt, 500,000 iterations took only ~95 ms per call and the pattern was hard to see.
+
+_What surprised you:_
+
 ## Log
 
 | Date | What I did |
 | --- | --- |
-| | |
+| 2026-12-18 | Thread pool experiment (`lab/threadpool.js`): 8 pbkdf2 calls with pool 4 vs 8, results table above |

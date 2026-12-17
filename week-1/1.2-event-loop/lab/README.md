@@ -10,7 +10,7 @@ and explores the libuv thread pool.
 | `server.js` | 2-3 | `node:http` server with `/fast`, `/slow` (sync fib on the main thread), `/stats` (event loop delay) | built |
 | `fib-worker.js` | 4 | `worker_threads` worker: computes fib, posts the result back | built |
 | `server-worker.js` | 4 | Same routes as `server.js`, but `/slow` offloads fib to the worker | built |
-| `threadpool.js` | 5 | Runs 8 `crypto.pbkdf2` calls at once and times each | stub |
+| `threadpool.js` | 5 | Runs 8 `crypto.pbkdf2` calls at once and times each | built |
 
 ## `server.js`
 
@@ -84,6 +84,10 @@ UV_THREADPOOL_SIZE=8 node lab/threadpool.js
 ```
 
 With 8 simultaneous `pbkdf2` calls, a pool of 4 should finish in two batches of 4, and a pool of 8 in a single batch of 8.
+
+Measured (5,000,000 iterations per call): pool 4 finished calls 1-4 at about 1.0 s and calls 5-8 at about 2.0 s. Pool 8 finished
+all 8 in one batch at about 1.3-1.6 s. Use enough iterations (about 1 s per call) or the batches are lost in noise. Full table
+in the class README.
 
 ## Docs
 
