@@ -8,8 +8,8 @@ and explores the libuv thread pool.
 | File | Step | Purpose | Status |
 | --- | --- | --- | --- |
 | `server.js` | 2-3 | `node:http` server with `/fast`, `/slow` (sync fib on the main thread), `/stats` (event loop delay) | built |
-| `fib-worker.js` | 4 | `worker_threads` worker: computes fib, posts the result back | stub |
-| `server-worker.js` | 4 | Same routes as `server.js`, but `/slow` offloads fib to the worker | stub |
+| `fib-worker.js` | 4 | `worker_threads` worker: computes fib, posts the result back | built |
+| `server-worker.js` | 4 | Same routes as `server.js`, but `/slow` offloads fib to the worker | built |
 | `threadpool.js` | 5 | Runs 8 `crypto.pbkdf2` calls at once and times each | stub |
 
 ## `server.js`
@@ -37,6 +37,22 @@ answer other requests. A `/fast` request arriving during `/slow` waits, even tho
 - Values are in **nanoseconds**. `/stats` divides by `1e6` to report ms.
 - A single long stall is one sample among thousands, so it shows up in **max**, not in p99.
 - The histogram is cumulative. Restart the server (or `histogram.reset()`) between runs so numbers don't mix.
+
+## `server-worker.js`
+
+Same routes as `server.js`, on port 3000 (stop `server.js` first). `/slow` sends `{ n: 40 }` to one persistent worker in
+`fib-worker.js` and awaits its reply, so the main thread's call stack stays empty and `/fast` answers while fib runs.
+
+| Detail | Behaviour |
+| --- | --- |
+| `/slow` reply | `{ result, workerDurationMs, totalRequestMs }` |
+| Queue | One worker, so concurrent `/slow` requests run one after another (measured: ~535 ms, then ~1069 ms) |
+| Worker crash | The request gets a 500. The dead worker is cleared on `'exit'` and a new one starts on the next `/slow` |
+| Bad input | `fib-worker.js` replies `{ error }` and the route turns it into a 500 |
+
+**Trade-off:** the main thread stays free, but `/slow` throughput is one job at a time. A worker pool would run them in parallel.
+
+Docs: [worker_threads](https://nodejs.org/api/worker_threads.html), [event 'exit'](https://nodejs.org/api/worker_threads.html#event-exit)
 
 ## How to run
 
