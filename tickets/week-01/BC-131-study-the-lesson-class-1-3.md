@@ -3,7 +3,7 @@ key: BC-131
 title: Study the lesson: Class 1.3
 epic: Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection, memory
 type: Story
-status: In Progress
+status: Done
 priority: High
 estimate: 1h
 week: 1
@@ -52,5 +52,6 @@ Read the lesson in the cohort tracker, one section at a time, and answer each "C
 - [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-131])
 
 ## Activity
+- 2026-12-22: Done
 - 2026-12-22: Imported as In Progress
 - 2026-12-22: Created

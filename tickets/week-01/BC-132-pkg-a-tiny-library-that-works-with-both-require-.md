@@ -3,7 +3,7 @@ key: BC-132
 title: pkg/: a tiny library that works with both require and import, using the…
 epic: Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection, memory
 type: Task
-status: In Progress
+status: Done
 priority: High
 estimate: 30m
 week: 1
@@ -44,5 +44,6 @@ Work in `week-1/1.3-runtime`. Write the code yourself; use `check` in Claude Cod
 - [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-132])
 
 ## Activity
+- 2026-12-22: Done
 - 2026-12-22: Imported as In Progress
 - 2026-12-22: Created

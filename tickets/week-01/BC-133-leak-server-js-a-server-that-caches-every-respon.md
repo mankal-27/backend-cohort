@@ -3,7 +3,7 @@ key: BC-133
 title: leak/server.js: a server that caches every response in a global Map and…
 epic: Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection, memory
 type: Task
-status: In Progress
+status: Done
 priority: Medium
 estimate: 30m
 week: 1
@@ -43,5 +43,6 @@ Work in `week-1/1.3-runtime`. Write the code yourself; use `check` in Claude Cod
 - [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-133])
 
 ## Activity
+- 2026-12-22: Done
 - 2026-12-22: Imported as In Progress
 - 2026-12-22: Created
