@@ -3,7 +3,7 @@ key: BC-136
 title: Fix the leak with a bounded LRU cache and remove the listeners
 epic: Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection, memory
 type: Task
-status: To Do
+status: Done
 priority: Medium
 estimate: 30m
 week: 1
@@ -26,9 +26,9 @@ Work in `week-1/1.3-runtime`. Write the code yourself; use `check` in Claude Cod
 
 ## Acceptance criteria
 
-- [ ] The code for this step is in `week-1/1.3-runtime` and runs without errors
-- [ ] Edge cases and errors are handled, not just the happy path
-- [ ] Any number or output this step produces is recorded in the README "My results" section
+- [x] The code for this step is in `week-1/1.3-runtime` and runs without errors
+- [x] Edge cases and errors are handled, not just the happy path
+- [x] Any number or output this step produces is recorded in the README "My results" section
 
 ## Read first (official docs)
 
@@ -38,9 +38,10 @@ Work in `week-1/1.3-runtime`. Write the code yourself; use `check` in Claude Cod
 
 ## Definition of done
 
-- [ ] Every acceptance criterion above is ticked
-- [ ] `check` in Claude Code reports no bugs
+- [x] Every acceptance criterion above is ticked
+- [x] `check` in Claude Code reports no bugs
 - [ ] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-136])
 
 ## Activity
+- 2026-12-22: Done
 - 2026-12-22: Created

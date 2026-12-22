@@ -22,11 +22,11 @@ Type `review 1.3` in Claude Code, fix what it finds, then mark the class done an
 
 ## Acceptance criteria
 
-- [ ] Both import and require of the package work in a test script
-- [ ] Heap grows steadily before the fix and stays flat after it
-- [ ] README names the object type that leaked and its retainer
-- [ ] Stretch goal attempted (optional): Run with --max-old-space-size=64 and capture the crash, then show the fix survives
-- [ ] `npm test` passes
+- [x] Both import and require of the package work in a test script
+- [x] Heap grows steadily before the fix and stays flat after it
+- [x] README names the object type that leaked and its retainer
+- [x] Stretch goal attempted (optional): Run with --max-old-space-size=64 and capture the crash, then show the fix survives
+- [x] `npm test` passes
 - [ ] `npm run done -- 1.3` run and pushed
 
 ## Definition of done
