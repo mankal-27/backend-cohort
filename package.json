@@ -12,6 +12,11 @@
     "next": "node scripts/cohort.js next",
     "push": "node scripts/cohort.js push",
     "done": "node scripts/cohort.js done",
-    "today": "node scripts/cohort.js today"
+    "today": "node scripts/cohort.js today",
+    "board": "node scripts/tickets.js board",
+    "ticket": "node scripts/tickets.js"
+  },
+  "devDependencies": {
+    "autocannon": "^9.0.0"
   }
 }

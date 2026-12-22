@@ -1,0 +1,46 @@
+---
+key: BC-212
+title: Route by method and path, including /notes/:id parameters
+epic: Class 2.1: HTTP in depth: methods, status codes, headers, keep-alive
+type: Task
+status: To Do
+priority: High
+estimate: 30m
+week: 2
+folder: week-2/2.1-raw-http
+---
+
+# BC-212: Route by method and path, including /notes/:id parameters
+
+**Epic:** Class 2.1: HTTP in depth: methods, status codes, headers, keep-alive · **Type:** Task · **Priority:** High · **Estimate:** 30m
+
+## Description
+
+Part of Class 2.1: HTTP in depth: methods, status codes, headers, keep-alive.
+
+**Do this:** Route by method and path, including /notes/:id parameters
+
+**Assignment goal:** A Notes CRUD API with node:http only: no Express, no libraries.
+
+Work in `week-2/2.1-raw-http`. Write the code yourself; use `check` in Claude Code when you want feedback.
+
+## Acceptance criteria
+
+- [ ] The code for this step is in `week-2/2.1-raw-http` and runs without errors
+- [ ] Edge cases and errors are handled, not just the happy path
+- [ ] Any number or output this step produces is recorded in the README "My results" section
+
+## Read first (official docs)
+
+- [MDN: An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
+- [MDN: HTTP messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages)
+- [MDN: HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)
+
+## Definition of done
+
+- [ ] Every acceptance criterion above is ticked
+- [ ] `check` in Claude Code reports no bugs
+- [ ] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-212])
+
+## Activity
+- 2026-12-22: Created

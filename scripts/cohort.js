@@ -45,7 +45,10 @@ function push(message) {
   const { files, tag } = changedModule();
   if (!files.length) return console.log('Nothing to commit. Write some code first!');
   git('add', '-A');
-  const msg = tag ? `[${tag}] ${message}` : message;
+  let keys = [];
+  try { keys = require('./tickets').inProgressKeys(); } catch (e) { /* tickets not set up */ }
+  const prefix = keys.length ? keys.map((k) => `[${k}]`).join('') : tag ? `[${tag}]` : '';
+  const msg = prefix ? `${prefix} ${message}` : message;
   git('commit', '-m', msg);
   console.log(`Committed: ${msg}`);
   try {

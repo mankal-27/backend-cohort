@@ -1,0 +1,46 @@
+---
+key: BC-134
+title: Load it with autocannon and log process.memoryUsage().heapUsed every 5…
+epic: Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection, memory
+type: Task
+status: To Do
+priority: Medium
+estimate: 30m
+week: 1
+folder: week-1/1.3-runtime
+---
+
+# BC-134: Load it with autocannon and log process.memoryUsage().heapUsed every 5…
+
+**Epic:** Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection, memory · **Type:** Task · **Priority:** Medium · **Estimate:** 30m
+
+## Description
+
+Part of Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection, memory.
+
+**Do this:** Load it with autocannon and log process.memoryUsage().heapUsed every 5 seconds
+
+**Assignment goal:** A dual-format package, then a deliberate memory leak found and fixed.
+
+Work in `week-1/1.3-runtime`. Write the code yourself; use `check` in Claude Code when you want feedback.
+
+## Acceptance criteria
+
+- [ ] The code for this step is in `week-1/1.3-runtime` and runs without errors
+- [ ] Edge cases and errors are handled, not just the happy path
+- [ ] Any number or output this step produces is recorded in the README "My results" section
+
+## Read first (official docs)
+
+- [Node API: CommonJS modules](https://nodejs.org/api/modules.html)
+- [Node API: ECMAScript modules](https://nodejs.org/api/esm.html)
+- [Node API: Packages](https://nodejs.org/api/packages.html)
+
+## Definition of done
+
+- [ ] Every acceptance criterion above is ticked
+- [ ] `check` in Claude Code reports no bugs
+- [ ] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-134])
+
+## Activity
+- 2026-12-22: Created

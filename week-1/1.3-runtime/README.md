@@ -50,7 +50,32 @@ Answer in your own words before moving on.
 
 ## My results
 
-_Timings, screenshots, numbers, what surprised you._
+### Commands I ran
+
+```bash
+```
+
+### Heap used (MB)
+
+| Seconds under load | Before fix | After fix |
+| --- | --- | --- |
+| 0 | | |
+| 15 | | |
+| 30 | | |
+| 45 | | |
+| 60 | | |
+
+### Snapshot comparison
+
+| Object type | Count delta | Size delta |
+| --- | --- | --- |
+| | | |
+
+**Leaked object type:**
+
+**Retainer path:**
+
+### What surprised me
 
 ## Log
 

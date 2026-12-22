@@ -146,3 +146,21 @@ For later classes, link the matching page on https://nodejs.org/api/ or https://
 - Mark a class finished: `npm run done -- 1.2`.
 - Each class folder's README.md holds the brief, the "Done when" checklist and the interview questions.
 - Never commit or push unless I ask. Never commit .env, node_modules, heap snapshots or large generated CSVs.
+
+---
+
+## Tickets (Jira-style)
+
+Work is tracked as tickets in `tickets/week-NN/BC-<number>-<slug>.md` (frontmatter: key, title, epic, status, priority, estimate).
+Statuses: To Do -> In Progress -> In Review -> Done (or Blocked). Commands: `npm run board`, `npm run ticket -- start|review|done|block|reopen|show BC-133`.
+
+| I type | You do |
+| --- | --- |
+| `work on BC-133` | Read the ticket, run `npm run ticket -- start BC-133`, restate the task and acceptance criteria in 2-3 lines, then mentor me through it (rules above: no solutions unless I type `fixit`). |
+| `check BC-133` | Same as `check`, but judge my work against THAT ticket's acceptance criteria. Tick a criterion (`- [x]`) in the ticket file only when you verified it by running code or tests. List any that are still open. |
+| `review BC-133` | Run `npm run ticket -- review BC-133`, then do a full review against its acceptance criteria and Definition of done. |
+| `close BC-133` | Verify every criterion is ticked and true, then run `npm run ticket -- done BC-133` and show what's next. If anything is open, don't close it; tell me what's missing. |
+
+- Never move a ticket to Done yourself unless I typed `close`.
+- Never edit a ticket's Description or criteria text; only tick boxes and let the scripts add Activity lines.
+- When I push, the commit is tagged with the In Progress ticket key automatically (`[BC-133] ...`).
