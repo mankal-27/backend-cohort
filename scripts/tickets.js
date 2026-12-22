@@ -254,6 +254,8 @@ const cmds = {
   show BC-133            Print a ticket
   start BC-133           To Do -> In Progress
   review BC-133          In Progress -> In Review (then type "check" in Claude Code)
+  tick BC-133 [2|1,3|1-4|all]    List checkboxes, or tick them by number
+  untick BC-133 2        Untick a checkbox
   done BC-133 [--force]  -> Done (refuses while acceptance criteria are unticked)
   block BC-133 "why"     -> Blocked, with the reason
   reopen BC-133          -> In Progress
@@ -291,6 +293,8 @@ const cmds = {
     const n = nextTicket(all());
     if (n) console.log(`Next up: ${n.meta.key} ${n.meta.title}   ->  npm run ticket -- start ${n.meta.key}`);
   },
+  tick(key) { tickCmd(key, true); },
+  untick(key) { tickCmd(key, false); },
   block(key) {
     const why = process.argv.slice(4).join(' ') || 'no reason given';
     setStatus(find(key), 'Blocked', 'Blocked: ' + why);
@@ -302,6 +306,39 @@ const cmds = {
       console.log(`${t.meta.key.padEnd(7)} ${t.meta.status.padEnd(12)} ${t.meta.title}`);
   },
 };
+
+// List a ticket's checkboxes with numbers, or tick/untick the given numbers ("2", "1,3", "1-4", "all").
+function tickCmd(key, on) {
+  const t = find(key);
+  const lines = t.text.split('\n');
+  const idx = lines.map((l, i) => (/^- \[[ x]\] /.test(l) ? i : -1)).filter((i) => i >= 0);
+  const spec = process.argv[4];
+  if (!spec) {
+    console.log(`${t.meta.key}: ${t.meta.title}`);
+    idx.forEach((i, n) => console.log(`  ${String(n + 1).padStart(2)}. ${lines[i]}`));
+    console.log(`\nTick:   npm run ticket -- tick ${t.meta.key} 2      (or 1,3  or 1-4  or all)`);
+    console.log(`Untick: npm run ticket -- untick ${t.meta.key} 2`);
+    return;
+  }
+  const pick = new Set();
+  for (const part of spec.split(',')) {
+    if (part === 'all') idx.forEach((_, n) => pick.add(n + 1));
+    else if (/^\d+-\d+$/.test(part)) { const [a, b] = part.split('-').map(Number); for (let n = a; n <= b; n++) pick.add(n); }
+    else if (/^\d+$/.test(part)) pick.add(Number(part));
+    else die(`Don't understand "${part}". Use numbers like 2, 1,3, 1-4 or all.`);
+  }
+  const changed = [];
+  for (const n of pick) {
+    const i = idx[n - 1];
+    if (i === undefined) die(`${t.meta.key} has only ${idx.length} checkboxes. Run: npm run ticket -- tick ${t.meta.key}`);
+    lines[i] = lines[i].replace(/^- \[[ x]\] /, on ? '- [x] ' : '- [ ] ');
+    changed.push(lines[i].slice(6));
+  }
+  fs.writeFileSync(t.file, lines.join('\n'));
+  const u = parse(t.file);
+  changed.forEach((c) => console.log(`  ${on ? '[x]' : '[ ]'} ${c}`));
+  console.log(`${t.meta.key}: ${u.ticked}/${u.boxes} ticked${u.acOpen.length ? `, ${u.acOpen.length} acceptance criteria still open` : ', all acceptance criteria ticked'}.`);
+}
 
 function parseStatusArgs(args) {
   const out = {};

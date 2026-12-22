@@ -22,19 +22,19 @@ Read the lesson in the cohort tracker, one section at a time, and answer each "C
 
 ## Acceptance criteria
 
-- [ ] I can: explain how require and import load and cache modules
-- [ ] I can: ship a package that works from both CommonJS and ESM
-- [ ] I can: describe V8's generational garbage collector
-- [ ] I can: find and fix a memory leak with heap snapshots
-- [ ] Section read: Two module systems, and why
-- [ ] Section read: CommonJS: the wrapper and the cache
-- [ ] Section read: ES modules: static imports and live bindings
-- [ ] Section read: When CJS and ESM meet
-- [ ] Section read: Packages: type and exports
-- [ ] Section read: V8, the heap and the garbage collector
-- [ ] Section read: How memory leaks happen
-- [ ] Section read: Finding a leak with heap snapshots
-- [ ] Section read: Fixing leaks
+- [x] I can: explain how require and import load and cache modules
+- [x] I can: ship a package that works from both CommonJS and ESM
+- [x] I can: describe V8's generational garbage collector
+- [x] I can: find and fix a memory leak with heap snapshots
+- [x] Section read: Two module systems, and why
+- [x] Section read: CommonJS: the wrapper and the cache
+- [x] Section read: ES modules: static imports and live bindings
+- [x] Section read: When CJS and ESM meet
+- [x] Section read: Packages: type and exports
+- [x] Section read: V8, the heap and the garbage collector
+- [x] Section read: How memory leaks happen
+- [x] Section read: Finding a leak with heap snapshots
+- [x] Section read: Fixing leaks
 
 ## Read first (official docs)
 
@@ -47,9 +47,9 @@ Read the lesson in the cohort tracker, one section at a time, and answer each "C
 
 ## Definition of done
 
-- [ ] Every acceptance criterion above is ticked
-- [ ] `check` in Claude Code reports no bugs
-- [ ] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-131])
+- [x] Every acceptance criterion above is ticked
+- [x] `check` in Claude Code reports no bugs
+- [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-131])
 
 ## Activity
 - 2026-12-22: Imported as In Progress

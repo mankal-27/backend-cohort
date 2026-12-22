@@ -26,10 +26,10 @@ Work in `week-1/1.3-runtime`. Write the code yourself; use `check` in Claude Cod
 
 ## Acceptance criteria
 
-- [ ] Both import and require of the package work in a test script
-- [ ] The code for this step is in `week-1/1.3-runtime` and runs without errors
-- [ ] Edge cases and errors are handled, not just the happy path
-- [ ] Any number or output this step produces is recorded in the README "My results" section
+- [x] Both import and require of the package work in a test script
+- [x] The code for this step is in `week-1/1.3-runtime` and runs without errors
+- [x] Edge cases and errors are handled, not just the happy path
+- [x] Any number or output this step produces is recorded in the README "My results" section
 
 ## Read first (official docs)
 
@@ -39,9 +39,9 @@ Work in `week-1/1.3-runtime`. Write the code yourself; use `check` in Claude Cod
 
 ## Definition of done
 
-- [ ] Every acceptance criterion above is ticked
-- [ ] `check` in Claude Code reports no bugs
-- [ ] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-132])
+- [x] Every acceptance criterion above is ticked
+- [x] `check` in Claude Code reports no bugs
+- [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-132])
 
 ## Activity
 - 2026-12-22: Imported as In Progress
