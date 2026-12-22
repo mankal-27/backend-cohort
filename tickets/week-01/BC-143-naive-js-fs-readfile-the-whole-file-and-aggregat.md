@@ -3,7 +3,7 @@ key: BC-143
 title: naive.js: fs.readFile the whole file and aggregate. Watch it fail or…
 epic: Class 1.4: Streams, buffers and backpressure
 type: Task
-status: To Do
+status: Done
 priority: Medium
 estimate: 30m
 week: 1
@@ -43,4 +43,5 @@ Work in `week-1/1.4-streams`. Write the code yourself; use `check` in Claude Cod
 - [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-143])
 
 ## Activity
+- 2026-12-22: Done
 - 2026-12-22: Created
