@@ -1,8 +1,4 @@
 // Step 2/3: node:http server. /fast returns at once, /slow runs fib(40) synchronously, /stats shows event loop delay.
-//
-// FIXES (study these in one place):
-//   1. /slow used fib(42) -> now fib(40), as the README brief says (42 takes ~4x longer than 40).
-//   2. Routing compared the raw req.url, so "/fast?x=1" gave 404 -> now match on the parsed pathname.
 const http = require('node:http');
 const { monitorEventLoopDelay } = require('node:perf_hooks');
 
@@ -16,8 +12,6 @@ function fibonacciSlow(n) {
 }
 
 const server = http.createServer((req, res) => {
-  // FIX: raw req.url includes the query string ("/fast?x=1" !== "/fast") -> compare only the pathname.
-  // Why: req.url is the full request target, not just the path. See: https://nodejs.org/api/http.html#messageurl
   const { pathname } = new URL(req.url, 'http://localhost');
 
   if (req.method === 'GET' && pathname === '/fast') {
@@ -26,8 +20,6 @@ const server = http.createServer((req, res) => {
 
   } else if (req.method === 'GET' && pathname === '/slow') {
     const start = performance.now();
-    // FIX: fib(42) -> fib(40). Why: the brief asks for fib(40); 42 blocks the loop ~4x longer than needed.
-    // See: https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop
     const result = fibonacciSlow(40); // Blocks the event loop
     const durationMs = (performance.now() - start).toFixed(2);
 

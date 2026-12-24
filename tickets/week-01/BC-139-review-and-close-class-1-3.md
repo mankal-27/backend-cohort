@@ -3,7 +3,7 @@ key: BC-139
 title: Review and close Class 1.3
 epic: Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection, memory
 type: Story
-status: To Do
+status: Done
 priority: High
 estimate: 30m
 week: 1
@@ -27,13 +27,14 @@ Type `review 1.3` in Claude Code, fix what it finds, then mark the class done an
 - [x] README names the object type that leaked and its retainer
 - [x] Stretch goal attempted (optional): Run with --max-old-space-size=64 and capture the crash, then show the fix survives
 - [x] `npm test` passes
-- [ ] `npm run done -- 1.3` run and pushed
+- [x] `npm run done -- 1.3` run and pushed
 
 ## Definition of done
 
-- [ ] Every acceptance criterion above is ticked
-- [ ] `check` in Claude Code reports no bugs
-- [ ] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-139])
+- [x] Every acceptance criterion above is ticked
+- [x] `check` in Claude Code reports no bugs
+- [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-139])
 
 ## Activity
+- 2026-12-24: Done
 - 2026-12-22: Created

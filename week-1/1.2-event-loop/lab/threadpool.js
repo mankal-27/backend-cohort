@@ -1,10 +1,5 @@
 // Step 5: run 8 crypto.pbkdf2 calls at once and time each. Run with UV_THREADPOOL_SIZE=4 and =8.
 //
-// FIXES IN THIS FILE (study them in one place):
-//   1. ITERATIONS 500_000 -> 5_000_000: one call took ~95 ms, so batches were hard to see. Now ~1 s.
-//   2. SALT typo "bechmark" -> "benchmark".
-//   3. Formatting: 2-space indent, semicolons, spaces around operators, consistent with the rest of the repo.
-//
 // TP-1 Prediction (written before running, assuming 1 call takes ~T where T ~ 0.6s-0.9s):
 // - UV_THREADPOOL_SIZE=4: 2 batches of 4 calls.
 //     Calls 1-4 finish around ~T (~600-900 ms).
@@ -25,13 +20,10 @@
 const crypto = require('node:crypto');
 
 const PASSWORD = 'secret-password';
-// FIX: typo "bechmark" -> "benchmark". Why: readability, no effect on timing. See: https://nodejs.org/api/crypto.html#cryptopbkdf2password-salt-iterations-keylen-digest-callback
 const SALT = 'fixed-salt-for-benchmark';
 const DIGEST = 'sha512';
 const KEYLEN = 64;
 
-// FIX: 500_000 -> 5_000_000 iterations. Why: at ~95 ms per call the two batches (~95 ms and ~190 ms) were too close to
-// scheduling noise; at ~1 s per call the wave pattern is obvious. See: https://nodejs.org/api/cli.html#uv_threadpool_sizesize
 const ITERATIONS = 5_000_000;
 const CALL_COUNT = 8;
 
@@ -42,7 +34,6 @@ function elapsedMs() {
   return (Number(process.hrtime.bigint() - startNs) / 1e6).toFixed(1);
 }
 
-// FIX: formatting only (2-space indent, semicolons, spacing). Why: matches the repo style and is easier to scan.
 for (let i = 1; i <= CALL_COUNT; i++) {
   const callIndex = i;
   // Async pbkdf2: the work runs on the libuv thread pool; the callback runs later on the main thread.

@@ -24,9 +24,9 @@ A dual-format package, then a deliberate memory leak found and fixed.
 
 ## Done when
 
-- [ ] Both import and require of the package work in a test script
-- [ ] Heap grows steadily before the fix and stays flat after it
-- [ ] README names the object type that leaked and its retainer
+- [x] Both import and require of the package work in a test script
+- [x] Heap grows steadily before the fix and stays flat after it
+- [x] README names the object type that leaked and its retainer
 
 ## Stretch goals
 
@@ -38,15 +38,15 @@ Answer in your own words before moving on.
 
 1. What are the main differences between require and import?
 
-   > _Your answer:_
+   > **Model answer (written by Claude):** `require` (CommonJS) loads synchronously, can be called anywhere at runtime, and returns the `module.exports` object, cached by path in `require.cache`. `import` (ES modules) is static: the import graph is resolved before any code runs, imports are live read-only bindings, top-level `await` works, and relative paths need file extensions. ESM can import CommonJS (the default import is `module.exports`), and on Node 22.12+ `require()` can load an ES module as long as it doesn't use top-level `await`.
 
 2. How would you find a memory leak in a production Node service?
 
-   > _Your answer:_
+   > **Model answer (written by Claude):** First confirm it from metrics: heap used or RSS whose low point after each GC keeps rising over hours. Reproduce the traffic in staging if you can. Then take two heap snapshots from one instance taken out of rotation (`--heapsnapshot-signal=SIGUSR2` or `v8.writeHeapSnapshot()`), one after warm-up and one after more load, open them in Chrome DevTools' Comparison view, sort by size delta, and follow the Retainers chain of the biggest growth to the code holding the references. Snapshots pause the process and can double memory, so never trigger them on a live, load-balanced instance.
 
 3. What is a WeakMap useful for?
 
-   > _Your answer:_
+   > **Model answer (written by Claude):** Attaching data to objects you don't own without keeping those objects alive, such as per-request metadata or a cache keyed by an object. A WeakMap holds its keys weakly: when nothing else references the key object, the GC can collect it and its entry disappears. A normal Map would keep every key alive forever. Keys must be objects, and a WeakMap can't be iterated or sized.
 
 ## My results
 
@@ -114,3 +114,4 @@ _Your own words._
 | Date | What I did |
 | --- | --- |
 | 2026-12-22 | `fixit`: Claude wrote the package, leaky and fixed servers, and measurements |
+| 2026-12-24 | Interview model answers (written by Claude); class closed |

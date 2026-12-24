@@ -3,7 +3,7 @@ key: BC-138
 title: Interview check: answer in your own words
 epic: Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection, memory
 type: Task
-status: To Do
+status: Done
 priority: Medium
 estimate: 30m
 week: 1
@@ -20,9 +20,9 @@ Answer the Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection,
 
 ## Acceptance criteria
 
-- [ ] Answered: What are the main differences between require and import?
-- [ ] Answered: How would you find a memory leak in a production Node service?
-- [ ] Answered: What is a WeakMap useful for?
+- [x] Answered: What are the main differences between require and import?
+- [x] Answered: How would you find a memory leak in a production Node service?
+- [x] Answered: What is a WeakMap useful for?
 
 ## Read first (official docs)
 
@@ -32,9 +32,10 @@ Answer the Class 1.3: The Node runtime: CommonJS vs ESM, V8, garbage collection,
 
 ## Definition of done
 
-- [ ] Every acceptance criterion above is ticked
-- [ ] `check` in Claude Code reports no bugs
-- [ ] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-138])
+- [x] Every acceptance criterion above is ticked
+- [x] `check` in Claude Code reports no bugs
+- [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-138])
 
 ## Activity
+- 2026-12-24: Done
 - 2026-12-22: Created

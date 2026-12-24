@@ -1,24 +1,12 @@
 // Step 4: same routes as server.js, but /slow offloads fib to fib-worker.js.
-//
-// FIXES (study these in one place):
-//   1. A crashed worker was never replaced (workerFatalError stuck forever) -> respawn lazily on next /slow.
-//   2. Removed unused `const { error } = require('node:console')` and the duplicate `performance` import.
-//   3. fib-worker can now reply { error } for bad input -> /slow turns that into a 500.
-//   4. Documented the single-worker trade-off (requests queue one after another).
-//   5. Typo and header-case consistency.
 const http = require('node:http');
 const { monitorEventLoopDelay } = require('node:perf_hooks');
 const path = require('node:path');
-// FIX: removed `{ performance }` import (it is a global) and unused `{ error }` from node:console.
-// Why: dead imports hide what the file really depends on. See: https://nodejs.org/api/perf_hooks.html#performancenow
 const { Worker } = require('node:worker_threads');
 
 const histogram = monitorEventLoopDelay({ resolution: 10 });
 histogram.enable();
 
-// FIX: one fatal error flag that never reset -> `worker` variable that is cleared on exit and recreated on demand.
-// Why: after one crash every /slow returned 500 until restart. Now the next request spawns a fresh worker.
-// See: https://nodejs.org/api/worker_threads.html#event-exit
 let worker = null;
 
 function getWorker() {
@@ -36,16 +24,14 @@ function getWorker() {
 }
 
 // Serialize calls to a single persistent worker so responses match requests.
-// FIX (trade-off, documented): one worker means /slow requests run one after another (535ms, then ~1056ms).
-// The main thread stays free, but /slow throughput is 1 job at a time. A worker pool would run them in parallel.
-// See: https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop
+// Trade-off: one worker runs /slow jobs one after another (535 ms, then ~1056 ms).
+// The main thread stays free, but a worker pool would be needed to run them in parallel.
 let queueTail = Promise.resolve();
 
 function runFibInWorker(n) {
   const task = queueTail.then(
     () =>
       new Promise((resolve, reject) => {
-        // FIX: take the worker when the task starts, not when queued. Why: an earlier task may have killed it.
         const w = getWorker();
         const onMessage = (msg) => {
           cleanup();

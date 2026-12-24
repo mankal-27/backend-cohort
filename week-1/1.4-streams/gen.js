@@ -1,10 +1,5 @@
 // Class 1.4: stream-write a 1 GB CSV (id,category,amount,date)
 // Run: node week-1/1.4-streams/gen.js
-//
-// FIXES (details next to each line):
-//   1. makeRow: removed the spaces after the commas.
-//   2. Header: removed the spaces after the commas.
-//   3. Replaced finished TODOs with notes, and tidied semicolons and spacing.
 'use strict';
 
 const fs = require('node:fs');
@@ -25,9 +20,6 @@ function makeRow(id) {
   const date = new Date(START_MS + dayOffset * 86_400_000)
     .toISOString()
     .slice(0, 10);
-  // FIX: spaces after the commas -> no spaces. Why: split(',') keeps them, so the
-  // category would be ' books', a different key from 'books' in fixtures/sample.csv.
-  // See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split
   return `${id},${category},${amount},${date}\n`;
 }
 
@@ -42,10 +34,7 @@ function createCsvReadable(targetBytes) {
     read() {
       if (!headerSent) {
         headerSent = true;
-        // FIX: 'id, category, amount, date' -> no spaces. Why: the column would be named
-      // ' category', not 'category', and would not match fixtures/sample.csv.
-      // See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split
-      const header = 'id,category,amount,date\n';
+        const header = 'id,category,amount,date\n';
         bytesSent += Buffer.byteLength(header, 'utf-8');
         this.push(header);
         return;

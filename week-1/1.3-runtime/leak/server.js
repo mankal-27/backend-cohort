@@ -1,8 +1,4 @@
 // Class 1.3, stage 2: the fixed server. Compare with server-leaky.js.
-//
-// FIXES (study these in one place):
-//   1. Unbounded Map -> LRUCache with a maximum size.
-//   2. Listener never removed -> removed when the response closes.
 // Run:      node leak/server.js
 // Snapshot: kill -USR2 <pid>
 const http = require('node:http');
@@ -12,9 +8,6 @@ const { EventEmitter } = require('node:events');
 const { LRUCache } = require('./lru');
 
 const PORT = Number(process.env.PORT) || 3000;
-// FIX: new Map() grew forever -> holds at most 500 entries.
-// Why: an evicted value is unreachable, so the GC can free it.
-// See: https://nodejs.org/en/learn/diagnostics/memory
 const cache = new LRUCache(500);
 const bus = new EventEmitter();
 let requests = 0;
@@ -27,10 +20,6 @@ const server = http.createServer((req, res) => {
 
   const onInvalidate = () => cache.delete(key);
   bus.on('invalidate', onInvalidate);
-  // FIX: the listener stayed on the bus forever -> removed once this response is over.
-  // Why: an emitter strongly references its listeners. 'close' also fires if the
-  // client disconnects early, so aborted requests are cleaned up too.
-  // See: https://nodejs.org/api/events.html#emitteroffeventname-listener
   res.once('close', () => bus.off('invalidate', onInvalidate));
 
   res.writeHead(200, { 'Content-Type': 'application/json' });

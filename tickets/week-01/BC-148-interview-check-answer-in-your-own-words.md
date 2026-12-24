@@ -3,7 +3,7 @@ key: BC-148
 title: Interview check: answer in your own words
 epic: Class 1.4: Streams, buffers and backpressure
 type: Task
-status: To Do
+status: Done
 priority: Medium
 estimate: 30m
 week: 1
@@ -20,9 +20,9 @@ Answer the Class 1.4: Streams, buffers and backpressure interview questions in `
 
 ## Acceptance criteria
 
-- [ ] Answered: What is backpressure, and what happens if you ignore it?
-- [ ] Answered: Why prefer pipeline over pipe?
-- [ ] Answered: How would you stream a large database export to an HTTP response?
+- [x] Answered: What is backpressure, and what happens if you ignore it?
+- [x] Answered: Why prefer pipeline over pipe?
+- [x] Answered: How would you stream a large database export to an HTTP response?
 
 ## Read first (official docs)
 
@@ -32,9 +32,10 @@ Answer the Class 1.4: Streams, buffers and backpressure interview questions in `
 
 ## Definition of done
 
-- [ ] Every acceptance criterion above is ticked
-- [ ] `check` in Claude Code reports no bugs
-- [ ] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-148])
+- [x] Every acceptance criterion above is ticked
+- [x] `check` in Claude Code reports no bugs
+- [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-148])
 
 ## Activity
+- 2026-12-24: Done
 - 2026-12-22: Created

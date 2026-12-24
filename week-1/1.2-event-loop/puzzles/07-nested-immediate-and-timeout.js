@@ -15,7 +15,7 @@
 // RIGHT? partly   (right: the loop order is timers -> poll -> check, every iteration.
 //                  wrong: that rule alone does not put "3" before "1". Here "1" runs first.)
 //
-// FIX NOTE (the snippet itself):
+// NOTE (the snippet itself):
 //   My first snippet scheduled the setImmediate and the setTimeout straight from the main script.
 //   That is not deterministic: in 200 runs I saw 1,3,2,4 (183x), 3,1,4,2 (9x) and 1,3,4,2 (8x),
 //   because it depends on whether the 1 ms timer is already due when the loop starts.
@@ -60,14 +60,11 @@ const fs = require("fs");
 
 console.log("0. Sync Start");
 
-// FIX: top-level setTimeout/setImmediate order was timing dependent -> scheduled from an I/O callback, so it is fixed.
-// Why: from the poll phase the check phase comes next, so setImmediate runs before any new timer. See: https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick
 fs.readFile(__filename, () => {
   // check phase queue: runs in this same iteration
   setImmediate(() => {
     console.log("1. Executing setImmediate");
     // queued from the check phase: can only run in a LATER timers phase
-    // FIX: 0 ms -> 50 ms. Why: with 0 ms it can be due together with timer "3" and race with "4".
     setTimeout(() => {
       console.log("2. Inside settimeout executing inside setImmediate");
     }, 50);

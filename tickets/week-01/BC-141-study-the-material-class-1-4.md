@@ -3,7 +3,7 @@ key: BC-141
 title: Study the lesson: Class 1.4
 epic: Class 1.4: Streams, buffers and backpressure
 type: Story
-status: To Do
+status: Done
 priority: High
 estimate: 1h
 week: 1
@@ -22,19 +22,19 @@ Read Chapter 4 in the cohort tracker (Class 1.4 module page), one section at a t
 
 ## Acceptance criteria
 
-- [ ] I can: use readable, writable, transform and duplex streams
-- [ ] I can: explain backpressure and highWaterMark
-- [ ] I can: process files far larger than memory
-- [ ] I can: handle stream errors with pipeline
-- [ ] Section read: Why streams exist
-- [ ] Section read: Buffers: bytes, not characters
-- [ ] Section read: Readable streams
-- [ ] Section read: Writable streams and backpressure
-- [ ] Section read: pipe vs pipeline
-- [ ] Section read: Transform streams: splitting lines
-- [ ] Section read: Putting it together: a big file in flat memory
-- [ ] Section read: Streams in HTTP
-- [ ] Section read: Common mistakes
+- [x] I can: use readable, writable, transform and duplex streams
+- [x] I can: explain backpressure and highWaterMark
+- [x] I can: process files far larger than memory
+- [x] I can: handle stream errors with pipeline
+- [x] Section read: Why streams exist
+- [x] Section read: Buffers: bytes, not characters
+- [x] Section read: Readable streams
+- [x] Section read: Writable streams and backpressure
+- [x] Section read: pipe vs pipeline
+- [x] Section read: Transform streams: splitting lines
+- [x] Section read: Putting it together: a big file in flat memory
+- [x] Section read: Streams in HTTP
+- [x] Section read: Common mistakes
 
 ## Read first (official docs)
 
@@ -46,10 +46,11 @@ Read Chapter 4 in the cohort tracker (Class 1.4 module page), one section at a t
 
 ## Definition of done
 
-- [ ] Every acceptance criterion above is ticked
-- [ ] `check` in Claude Code reports no bugs
-- [ ] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-141])
+- [x] Every acceptance criterion above is ticked
+- [x] `check` in Claude Code reports no bugs
+- [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-141])
 
 ## Activity
+- 2026-12-24: Done
 - 2026-12-22: Updated to point at the new Chapter 4 lesson
 - 2026-12-22: Created

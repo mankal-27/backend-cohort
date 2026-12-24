@@ -3,7 +3,7 @@ key: BC-149
 title: Review and close Class 1.4
 epic: Class 1.4: Streams, buffers and backpressure
 type: Story
-status: To Do
+status: Done
 priority: High
 estimate: 30m
 week: 1
@@ -22,18 +22,19 @@ Type `review 1.4` in Claude Code, fix what it finds, then mark the class done an
 
 ## Acceptance criteria
 
-- [ ] stream.js runs with --max-old-space-size=100 and RSS stays under 100 MB
-- [ ] Totals match a small sample checked by hand
-- [ ] An error in the middle (a corrupt row) is reported, not swallowed
-- [ ] Stretch goal attempted (optional): Stream the aggregated results as an HTTP response with correct backpressure
-- [ ] `npm test` passes
-- [ ] `npm run done -- 1.4` run and pushed
+- [x] stream.js runs with --max-old-space-size=100 and RSS stays under 100 MB
+- [x] Totals match a small sample checked by hand
+- [x] An error in the middle (a corrupt row) is reported, not swallowed
+- [x] Stretch goal attempted (optional): Stream the aggregated results as an HTTP response with correct backpressure
+- [x] `npm test` passes
+- [x] `npm run done -- 1.4` run and pushed
 
 ## Definition of done
 
-- [ ] Every acceptance criterion above is ticked
-- [ ] `check` in Claude Code reports no bugs
-- [ ] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-149])
+- [x] Every acceptance criterion above is ticked
+- [x] `check` in Claude Code reports no bugs
+- [x] Pushed: `npm run push -- "<what you did>"` (tags the commit [BC-149])
 
 ## Activity
+- 2026-12-24: Done
 - 2026-12-22: Created
